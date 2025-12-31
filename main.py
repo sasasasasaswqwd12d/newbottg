@@ -37,9 +37,10 @@ def main():
     )
 
     app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("мои_записи", cmd_my_bookings))
-    app.add_handler(CommandHandler("отменить", cmd_cancel))
-    app.add_handler(CommandHandler("перенести", cmd_reschedule))
+    app.add_handler(CommandHandler("my_bookings", cmd_my_bookings))
+    app.add_handler(CommandHandler("cancel", cmd_cancel))
+    app.add_handler(CommandHandler("reschedule", cmd_reschedule))
+    app.add_handler(CommandHandler("addphoto", cmd_addphoto))
     app.add_handler(CommandHandler("admin", cmd_admin))
     app.add_handler(CallbackQueryHandler(button_handler))
     app.add_handler(conv_handler)
