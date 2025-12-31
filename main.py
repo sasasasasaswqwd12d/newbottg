@@ -8,7 +8,6 @@ from handlers import (
     cmd_my_bookings, cmd_cancel, cmd_reschedule, cmd_addphoto, cmd_admin,
     CHOOSING_SERVICE, CHOOSING_DATE, CHOOSING_TIME, ADDING_PHOTO
 )
-from scheduler import setup_scheduler
 
 load_dotenv()
 init_db()
@@ -40,12 +39,9 @@ def main():
     app.add_handler(CommandHandler("my_bookings", cmd_my_bookings))
     app.add_handler(CommandHandler("cancel", cmd_cancel))
     app.add_handler(CommandHandler("reschedule", cmd_reschedule))
-    app.add_handler(CommandHandler("addphoto", cmd_addphoto))
     app.add_handler(CommandHandler("admin", cmd_admin))
     app.add_handler(CallbackQueryHandler(button_handler))
     app.add_handler(conv_handler)
-
-    setup_scheduler(app)
 
     print("✅ Бот запущен!")
     app.run_polling()

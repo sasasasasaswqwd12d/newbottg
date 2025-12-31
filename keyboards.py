@@ -19,9 +19,21 @@ def service_menu():
     ])
 
 def contact_menu(phone, address):
+    # Убедимся, что номер — только цифры, начинается с 7
+    clean_phone = re.sub(r'\D', '', str(phone))  # удаляем всё, кроме цифр
+    if clean_phone.startswith('8'):
+        clean_phone = '7' + clean_phone[1:]
+    elif not clean_phone.startswith('7'):
+        clean_phone = '7' + clean_phone  # если совсем без кода
+
+    tel_url = f"tel:+{clean_phone}"
+
+    # Экранируем адрес для URL
+    encoded_address = urllib.parse.quote(address)
+
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton("📱 Позвонить", url=f"tel:+7{phone}")],
-        [InlineKeyboardButton("📍 Адрес", url=f"https://yandex.ru/maps/?text={address}")],
+        [InlineKeyboardButton("📱 Позвонить", url=tel_url)],
+        [InlineKeyboardButton("📍 Адрес", url=f"https://yandex.ru/maps/?text={encoded_address}")],
         [InlineKeyboardButton("⬅️ Назад", callback_data='back_to_menu')],
     ])
 
